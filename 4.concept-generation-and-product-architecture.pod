@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grain Sorter – Design Documentation</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #e67e22;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+      --red: #dc2626;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 3px solid var(--primary);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.8rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 24px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 0.7rem 1rem;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) {
+      background: #f1f5f9;
+    }
+
+    tr:hover {
+      background: #e2e8f0;
+    }
+
+    .datum {
+      background: #fef3c7 !important;
+      font-weight: 600;
+    }
+
+    .positive {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .negative {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .score-row {
+      background: #dcfce7 !important;
+      font-weight: 600;
+    }
+
+    .total-row {
+      background: #fce7f3 !important;
+      font-weight: 700;
+    }
+
+    /* Architecture Diagram */
+    .arch-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .arch-title {
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 2rem;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .arch-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .arch-box {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      min-width: 160px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .arch-box:hover {
+      transform: translateY(-3px);
+    }
+
+    .arch-box h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      color: white;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+    }
+
+    .arch-box ul {
+      list-style: none;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .arch-box ul li {
+      padding: 0.2rem 0;
+    }
+
+    .store   { background: #166534; }
+    .feed    { background: #c2410c; }
+    .induction { background: #b91c1c; }
+    .identify { background: #1d4ed8; }
+    .separate { background: #7e22ce; }
+
+    /* Subsystem & Interaction */
+    .check {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .cross {
+      color: var(--red);
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      background: #f0f9ff;
+      border-left: 4px solid #0ea5e9;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.95rem;
+      color: #0369a1;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      section { padding: 1.2rem; }
+      th, td { padding: 0.5rem; font-size: 0.85rem; }
+      .arch-box { min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Grain Sorter</h1>
+      <p>Concept Design Documentation – Pugh Chart • Architecture • Subsystems • Interactions</p>
+    </header>
+
+    <!-- ===================== PUGH CHART ===================== -->
+    <section>
+      <h2>Task 2 : Pugh Chart</h2>
+      <p style="margin-bottom: 1rem; color: var(--muted);">
+        Comparison of 4 alternative designs. <strong>Design 1</strong> is taken as the Datum.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Design Objectives</th>
+            <th>Weights</th>
+            <th>Design 1</th>
+            <th>Design 2</th>
+            <th>Design 3</th>
+            <th>Design 4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Safety</td>
+            <td>9</td>
+            <td class="datum">Datum</td>
+            <td class="negative">0 (−)</td>
+            <td class="positive">(+)</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Ease of use</td>
+            <td>7</td>
+            <td class="datum">Datum</td>
+            <td class="positive">(+)</td>
+            <td class="negative">(−)</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Portability</td>
+            <td>5</td>
+            <td class="datum">Datum</td>
+            <td class="negative">0 (−)</td>
+            <td class="positive">0 (+)</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td>Use of standard parts</td>
+            <td>6</td>
+            <td class="datum">Datum</td>
+            <td>0</td>
+            <td class="positive">0 (+)</td>
+            <td class="positive">(+)</td>
+          </tr>
+          <tr>
+            <td>Cost</td>
+            <td>6</td>
+            <td class="datum">Datum</td>
+            <td class="negative">0 (−)</td>
+            <td class="positive">(+)</td>
+            <td>0</td>
+          </tr>
+          <tr class="score-row">
+            <td><strong>Score (+)</strong></td>
+            <td></td>
+            <td>0</td>
+            <td>7</td>
+            <td>27</td>
+            <td>26</td>
+          </tr>
+          <tr class="score-row">
+            <td><strong>Score (−)</strong></td>
+            <td></td>
+            <td>0</td>
+            <td>0</td>
+            <td class="negative">(−27)</td>
+            <td>0</td>
+          </tr>
+          <tr class="total-row">
+            <td><strong>Total</strong></td>
+            <td></td>
+            <td>0</td>
+            <td class="positive">+7</td>
+            <td>0</td>
+            <td class="positive">+26</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note">
+        <strong>Result:</strong> Design 4 has the highest net score (<strong>+26</strong>) and is the preferred concept.
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCT ARCHITECTURE ===================== -->
+    <section>
+      <h2>Product Architecture – Grain Sorter</h2>
+
+      <div class="arch-container">
+        <div class="arch-title">Grain Sorter</div>
+
+        <div class="arch-row">
+          <!-- Store Grain -->
+          <div class="arch-box">
+            <h4 class="store">Store Grain</h4>
+            <ul>
+              <li>Hopper</li>
+              <li>Storage Bin</li>
+            </ul>
+          </div>
+
+          <!-- Feed Grain -->
+          <div class="arch-box">
+            <h4 class="feed">Feed Grain</h4>
+            <ul>
+              <li>Conveyor Belt</li>
+              <li>Feeder / Metering Device</li>
+            </ul>
+          </div>
+
+          <!-- Induction -->
+          <div class="arch-box">
+            <h4 class="induction">Induction<br>(Sorting Mechanism)</h4>
+            <ul>
+              <li>Vibrating Screen</li>
+              <li>Air Blower (Separating)</li>
+            </ul>
+          </div>
+
+          <!-- Identify Grain -->
+          <div class="arch-box">
+            <h4 class="identify">Identify Grain</h4>
+            <ul>
+              <li>Colour Sensor</li>
+              <li>Camera / Image Processing</li>
+            </ul>
+          </div>
+
+          <!-- Separate Grain -->
+          <div class="arch-box">
+            <h4 class="separate">Separate Grain</h4>
+            <ul>
+              <li>Good Grain Outlet</li>
+              <li>Impurities Outlet</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SUBSYSTEM LIST ===================== -->
+    <section>
+      <h2>Activity 2.2 : Subsystem List</h2>
+
+      <table style="max-width: 400px;">
+        <thead>
+          <tr>
+            <th>SL. No.</th>
+            <th>Subsystem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Feeding System</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Optical Sensor</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Air and Output</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== INTERACTION DETAILS ===================== -->
+    <section>
+      <h2>Activity 3 : Interaction Details</h2>
+
+      <!-- Subsystem 1 -->
+      <h3 style="margin: 1.5rem 0 0.6rem; color: var(--primary);">Subsystem 1 – Feeding System</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Subsystem 2</th>
+            <th>Subsystem 3</th>
+            <th>Interaction Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Spatial</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td>no interaction</td>
+          </tr>
+          <tr>
+            <td>Data</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td>no interaction</td>
+          </tr>
+          <tr>
+            <td>Material</td>
+            <td class="check">✓</td>
+            <td class="cross">✗</td>
+            <td>grains flow from hopper</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Subsystem 2 -->
+      <h3 style="margin: 1.8rem 0 0.6rem; color: var(--primary);">Subsystem 2 – Optical Sensor</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Subsystem 1</th>
+            <th>Subsystem 3</th>
+            <th>Interaction Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Spatial</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td>no interaction</td>
+          </tr>
+          <tr>
+            <td>Data</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td>no interaction</td>
+          </tr>
+          <tr>
+            <td>Material</td>
+            <td class="check">✓</td>
+            <td class="cross">✗</td>
+            <td>the conveyor belt transports the grains</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Subsystem 3 -->
+      <h3 style="margin: 1.8rem 0 0.6rem; color: var(--primary);">Subsystem 3 – Air and Output</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Subsystem 1</th>
+            <th>Subsystem 2</th>
+            <th>Interaction Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Spatial</td>
+            <td class="cross">✗</td>
+            <td class="cross">✗</td>
+            <td>no interaction</td>
+          </tr>
