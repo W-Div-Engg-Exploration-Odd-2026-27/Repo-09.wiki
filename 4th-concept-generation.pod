@@ -1,0 +1,773 @@
+[2:15 pm, 08/10/2026] Srujan: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Grain Sorter - Concept Generation</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #173f5f;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 18px;
+    …
+[2:18 pm, 08/10/2026] Srujan: <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Grain Sorter - Team 09</title>
+
+<style>
+
+body{
+    font-family:Arial, sans-serif;
+    margin:0;
+    background:#f2f2f2;
+    color:#222;
+}
+
+header{
+    background:#173f5f;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    margin:0;
+}
+
+nav{
+    background:#102f46;
+    text-align:center;
+    padding:15px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:15px;
+    font-weight:bold;
+}
+
+section{
+    width:90%;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+}
+
+h2{
+    text-align:center;
+    color:#173f5f;
+    margin-bottom:25px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#173f5f;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border:1px solid #aaa;
+    padding:10px;
+}
+
+tr:nth-child(even){
+    background:#eef3f6;
+}
+
+/* FUNCTION TREE */
+
+.tree{
+    text-align:center;
+}
+
+.main{
+    display:inline-block;
+    background:#173f5f;
+    color:white;
+    padding:15px 35px;
+    border-radius:8px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.branches{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:30px;
+}
+
+.branch{
+    width:180px;
+    padding:15px;
+    background:#dceaf3;
+    border:2px solid #173f5f;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+.sub{
+    background:white;
+    padding:8px;
+    margin-top:12px;
+    border:1px solid #aaa;
+    border-radius:5px;
+    font-weight:normal;
+}
+
+/* GENERATED CONCEPTS */
+
+.concepts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.concept{
+    border:2px solid #173f5f;
+    padding:20px;
+    border-radius:10px;
+    background:#f7fafc;
+}
+
+.concept h3{
+    background:#173f5f;
+    color:white;
+    text-align:center;
+    padding:10px;
+    border-radius:5px;
+}
+
+.concept li{
+    margin:8px;
+}
+
+footer{
+    background:#173f5f;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:700px){
+
+    .concepts{
+        grid-template-columns:1fr;
+    }
+
+    nav a{
+        display:block;
+        margin:8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<h1>GRAIN SORTER</h1>
+
+<p>Concept Generation and Design Development</p>
+
+<p><b>Team Number - 09</b></p>
+
+</header>
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<a href="#functions">Establishing Functions</a>
+
+<a href="#tree">Function Tree</a>
+
+<a href="#morphological">Morphological Chart</a>
+
+<a href="#concepts">Generated Concepts</a>
+
+</nav>
+
+
+
+<!-- ================================================= -->
+<!-- ESTABLISHING FUNCTIONS -->
+<!-- ================================================= -->
+
+<section id="functions">
+
+<h2>1. ESTABLISHING FUNCTIONS</h2>
+
+<table>
+
+<tr>
+
+<th>Sr. No.</th>
+
+<th>Functions from User Perspective</th>
+
+<th>Functions from Designer Perspective</th>
+
+</tr>
+
+
+<tr>
+<td>1</td>
+<td>Pour grain easily into the machine</td>
+<td>Design a wide tapered feeding hopper</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Control grain feed speed</td>
+<td>Use variable speed rotary or vibratory feeder</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Filter out large debris</td>
+<td>Use coarse mesh pre-filter</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Remove dust, chaff and husk</td>
+<td>Use air blower separator</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Sort grains by size</td>
+<td>Use interchangeable sieves</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Sort grains by colour</td>
+<td>Use colour sensor or camera</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Detect defective grains accurately</td>
+<td>Use camera and image processing</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Separate broken or small grains</td>
+<td>Use length sorting mechanism</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Maintain smooth grain flow</td>
+<td>Use low-friction vibrating tray</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Collect sorted grains into categories</td>
+<td>Use multiple discharge chutes and bins</td>
+</tr>
+
+<tr>
+<td>11</td>
+<td>Operate the machine safely</td>
+<td>Use safety guards and emergency stop</td>
+</tr>
+
+<tr>
+<td>12</td>
+<td>Adjust machine settings easily</td>
+<td>Use control panel or HMI</td>
+</tr>
+
+<tr>
+<td>13</td>
+<td>Minimize machine noise</td>
+<td>Use rubber vibration isolators</td>
+</tr>
+
+<tr>
+<td>14</td>
+<td>Protect fragile grains from damage</td>
+<td>Control chute angle and feed speed</td>
+</tr>
+
+<tr>
+<td>15</td>
+<td>Prevent electrical overheating</td>
+<td>Use circuit breakers and motor cooling</td>
+</tr>
+
+<tr>
+<td>16</td>
+<td>Move the machine easily</td>
+<td>Use lockable caster wheels</td>
+</tr>
+
+<tr>
+<td>17</td>
+<td>Clean internal parts easily</td>
+<td>Use removable trays and panels</td>
+</tr>
+
+<tr>
+<td>18</td>
+<td>Reduce power consumption</td>
+<td>Use energy-efficient motors</td>
+</tr>
+
+<tr>
+<td>19</td>
+<td>Monitor machine performance in real time</td>
+<td>Use diagnostic LEDs and digital indicators</td>
+</tr>
+
+</table>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- FUNCTION TREE -->
+<!-- ================================================= -->
+
+<section id="tree">
+
+<h2>2. FUNCTION TREE</h2>
+
+<div class="tree">
+
+<div class="main">
+GRAIN SORTER
+</div>
+
+<div class="branches">
+
+
+<div class="branch">
+
+STORE GRAIN
+
+<div class="sub">
+Hopper
+</div>
+
+<div class="sub">
+Storage Bin
+</div>
+
+</div>
+
+
+
+<div class="branch">
+
+FEED GRAIN
+
+<div class="sub">
+Conveyor Belt
+</div>
+
+<div class="sub">
+Feeder / Metering Device
+</div>
+
+</div>
+
+
+
+<div class="branch">
+
+INDUCTION
+
+<div class="sub">
+Vibrating Screen
+</div>
+
+<div class="sub">
+Air Blower Separator
+</div>
+
+</div>
+
+
+
+<div class="branch">
+
+IDENTIFY GRAIN
+
+<div class="sub">
+Colour Sensor
+</div>
+
+<div class="sub">
+Camera / Image Processing
+</div>
+
+</div>
+
+
+
+<div class="branch">
+
+SEPARATE GRAIN
+
+<div class="sub">
+Grain Chute
+</div>
+
+<div class="sub">
+Adjustable Gate
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- MORPHOLOGICAL CHART -->
+<!-- ================================================= -->
+
+<section id="morphological">
+
+<h2>3. MORPHOLOGICAL CHART</h2>
+
+<table>
+
+<tr>
+
+<th>Subfunctions</th>
+
+<th>Concept 1</th>
+
+<th>Concept 2</th>
+
+<th>Concept 3</th>
+
+<th>Concept 4</th>
+
+<th>Concept 5</th>
+
+</tr>
+
+
+<tr>
+
+<td><b>Store Grains</b></td>
+
+<td>Hopper</td>
+
+<td>Funnel</td>
+
+<td>Storage Box</td>
+
+<td>Bottle Container</td>
+
+<td>Vertical Container</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Detect Grains</b></td>
+
+<td>Camera Sensor</td>
+
+<td>Ultrasonic Sensor</td>
+
+<td>Colour Sensor</td>
+
+<td>IR Sensor</td>
+
+<td>LDR Sensor</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Feed Grains</b></td>
+
+<td>Conveyor Belt</td>
+
+<td>Rotary Feeder</td>
+
+<td>Vibrating Feeder</td>
+
+<td>Gravity Feeder</td>
+
+<td>Screw Feeder</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Identify Grains</b></td>
+
+<td>Arduino Sensor</td>
+
+<td>ESP32</td>
+
+<td>Arduino Nano</td>
+
+<td>ESP8266</td>
+
+<td>Raspberry Pi</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Separate Grains</b></td>
+
+<td>Solenoid Gate</td>
+
+<td>Rotating Diverter</td>
+
+<td>Centrifugal Separator</td>
+
+<td>Servo Flap</td>
+
+<td>Air Jet</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Collect Sorted Grains</b></td>
+
+<td>Multiple Bins</td>
+
+<td>Collection Tray</td>
+
+<td>Drawer</td>
+
+<td>Removable Cups</td>
+
+<td>Two Bins</td>
+
+</tr>
+
+
+<tr>
+
+<td><b>Indicator</b></td>
+
+<td>OLED</td>
+
+<td>Vibrator</td>
+
+<td>LED</td>
+
+<td>Buzzer</td>
+
+<td>Analog Indicator</td>
+
+</tr>
+
+</table>
+
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- GENERATED CONCEPTS -->
+<!-- ================================================= -->
+
+<section id="concepts">
+
+<h2>4. GENERATED CONCEPTS / CONCEPT DESIGNS</h2>
+
+<div class="concepts">
+
+
+<!-- DESIGN 1 -->
+
+<div class="concept">
+
+<h3>DESIGN 1</h3>
+
+<ul>
+
+<li><b>Storage:</b> Hopper</li>
+
+<li><b>Detection:</b> Camera Sensor</li>
+
+<li><b>Feeding:</b> Conveyor Belt</li>
+
+<li><b>Controller:</b> Arduino</li>
+
+<li><b>Separation:</b> Solenoid Gate</li>
+
+<li><b>Collection:</b> Multiple Bins</li>
+
+<li><b>Indicator:</b> OLED</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- DESIGN 2 -->
+
+<div class="concept">
+
+<h3>DESIGN 2</h3>
+
+<ul>
+
+<li><b>Storage:</b> Funnel</li>
+
+<li><b>Detection:</b> Ultrasonic Sensor</li>
+
+<li><b>Feeding:</b> Rotary Feeder</li>
+
+<li><b>Controller:</b> ESP32</li>
+
+<li><b>Separation:</b> Rotating Diverter</li>
+
+<li><b>Collection:</b> Collection Tray</li>
+
+<li><b>Indicator:</b> Vibrator</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- DESIGN 3 -->
+
+<div class="concept">
+
+<h3>DESIGN 3</h3>
+
+<ul>
+
+<li><b>Storage:</b> Storage Box</li>
+
+<li><b>Detection:</b> Colour Sensor</li>
+
+<li><b>Feeding:</b> Vibrating Feeder</li>
+
+<li><b>Controller:</b> Arduino Nano</li>
+
+<li><b>Separation:</b> Centrifugal Separator</li>
+
+<li><b>Collection:</b> Drawer</li>
+
+<li><b>Indicator:</b> LED</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- DESIGN 4 -->
+
+<div class="concept">
+
+<h3>DESIGN 4</h3>
+
+<ul>
+
+<li><b>Storage:</b> Bottle Container</li>
+
+<li><b>Detection:</b> IR Sensor</li>
+
+<li><b>Feeding:</b> Gravity Feeder</li>
+
+<li><b>Controller:</b> ESP8266</li>
+
+<li><b>Separation:</b> Servo Flap</li>
+
+<li><b>Collection:</b> Removable Cups</li>
+
+<li><b>Indicator:</b> Buzzer</li>
+
+</ul>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h3>GRAIN SORTER</h3>
+
+<p>Team Number - 09</p>
+
+<p>Engineering Design Project</p>
+
+</footer>
+
+
+</body>
+</html>
