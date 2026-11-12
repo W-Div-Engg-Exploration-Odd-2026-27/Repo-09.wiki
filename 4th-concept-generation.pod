@@ -663,6 +663,8 @@ tr:nth-child(even){
 </table>
 
 </section>
+FUNCTION TREE
+<img width="1280" height="614" alt="image" src="https://github.com/user-attachments/assets/651d9c71-fb38-4768-bac2-2e86c0e65e78" />
 
 MORPHOLOCICAL CHART
 
@@ -681,136 +683,8 @@ MORPHOLOCICAL CHART
 
 <div class="concepts">
 
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/4974cbd4-fdd4-4389-99cd-63f38c669282" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/7f7635d8-a22e-417d-a3c1-73bff439f8b6" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/b0594341-fb62-40c9-ad5a-dbf9af9ce598" />
+<img width="1200" height="1600" alt="image" src="https://github.com/user-attachments/assets/6efff3e1-4dbd-446a-bef8-19f8a795ceff" />
 
-<!-- DESIGN 1 -->
-
-<div class="concept">
-
-<h3>DESIGN 1</h3>
-
-<ul>
-
-<li><b>Storage:</b> Hopper</li>
-
-<li><b>Detection:</b> Camera Sensor</li>
-
-<li><b>Feeding:</b> Conveyor Belt</li>
-
-<li><b>Controller:</b> Arduino</li>
-
-<li><b>Separation:</b> Solenoid Gate</li>
-
-<li><b>Collection:</b> Multiple Bins</li>
-
-<li><b>Indicator:</b> OLED</li>
-
-</ul>
-
-</div>
-
-
-
-<!-- DESIGN 2 -->
-
-<div class="concept">
-
-<h3>DESIGN 2</h3>
-
-<ul>
-
-<li><b>Storage:</b> Funnel</li>
-
-<li><b>Detection:</b> Ultrasonic Sensor</li>
-
-<li><b>Feeding:</b> Rotary Feeder</li>
-
-<li><b>Controller:</b> ESP32</li>
-
-<li><b>Separation:</b> Rotating Diverter</li>
-
-<li><b>Collection:</b> Collection Tray</li>
-
-<li><b>Indicator:</b> Vibrator</li>
-
-</ul>
-
-</div>
-
-
-
-<!-- DESIGN 3 -->
-
-<div class="concept">
-
-<h3>DESIGN 3</h3>
-
-<ul>
-
-<li><b>Storage:</b> Storage Box</li>
-
-<li><b>Detection:</b> Colour Sensor</li>
-
-<li><b>Feeding:</b> Vibrating Feeder</li>
-
-<li><b>Controller:</b> Arduino Nano</li>
-
-<li><b>Separation:</b> Centrifugal Separator</li>
-
-<li><b>Collection:</b> Drawer</li>
-
-<li><b>Indicator:</b> LED</li>
-
-</ul>
-
-</div>
-
-
-
-<!-- DESIGN 4 -->
-
-<div class="concept">
-
-<h3>DESIGN 4</h3>
-
-<ul>
-
-<li><b>Storage:</b> Bottle Container</li>
-
-<li><b>Detection:</b> IR Sensor</li>
-
-<li><b>Feeding:</b> Gravity Feeder</li>
-
-<li><b>Controller:</b> ESP8266</li>
-
-<li><b>Separation:</b> Servo Flap</li>
-
-<li><b>Collection:</b> Removable Cups</li>
-
-<li><b>Indicator:</b> Buzzer</li>
-
-</ul>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-
-<!-- FOOTER -->
-
-<footer>
-
-<h3>GRAIN SORTER</h3>
-
-<p>Team Number - 09</p>
-
-<p>Engineering Design Project</p>
-
-</footer>
-
-
-</body>
-</html>
