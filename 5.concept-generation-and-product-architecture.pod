@@ -1,343 +1,174 @@
 
-<img width="1200" height="1600" alt="WhatsApp Image 2026-10-08 at 2 39 11 PM (1)" src="https://github.com/user-attachments/assets/3c8e6719-30b7-43bc-a737-03f9e9dd05da" />
-<img width="1200" height="1600" alt="WhatsApp Image 2026-10-08 at 2 39 09 PM" src="https://github.com/user-attachments/assets/3e81d03d-fded-49cd-ae80-dde404128d79" />
-<img width="1200" height="1600" alt="WhatsApp Image 2026-10-08 at 2 39 10 PM" src="https://github.com/user-attachments/assets/c7e18344-49d1-4972-887d-771a3086e231" />
-<img width="1200" height="1600" alt="WhatsApp Image 2026-10-08 at 2 39 11 PM" src="https://github.com/user-attachments/assets/e7b2e339-ff2b-4e23-84d9-c482ab97d987" />
+
+PUGH CHART
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Grain Sorter – Design Documentation</title>
-  <style>
-    :root {
-      --primary: #1e3a5f;
-      --accent: #e67e22;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #1e293b;
-      --muted: #64748b;
-      --green: #16a34a;
-      --red: #dc2626;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 3rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 3px solid var(--primary);
-    }
-
-    header h1 {
-      font-size: 2.2rem;
-      color: var(--primary);
-      margin-bottom: 0.4rem;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 1.1rem;
-    }
-
-    section {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 1.8rem 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      border: 1px solid var(--border);
-    }
-
-    h2 {
-      color: var(--primary);
-      font-size: 1.5rem;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    h2::before {
-      content: '';
-      display: inline-block;
-      width: 8px;
-      height: 24px;
-      background: var(--accent);
-      border-radius: 4px;
-    }
-
-    /* Tables */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 0.8rem;
-      font-size: 0.95rem;
-    }
-
-    th, td {
-      padding: 0.7rem 1rem;
-      text-align: center;
-      border: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--primary);
-      color: white;
-      font-weight: 600;
-    }
-
-    tr:nth-child(even) {
-      background: #f1f5f9;
-    }
-
-    tr:hover {
-      background: #e2e8f0;
-    }
-
-    .datum {
-      background: #fef3c7 !important;
-      font-weight: 600;
-    }
-
-    .positive {
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .negative {
-      color: var(--red);
-      font-weight: 600;
-    }
-
-    .score-row {
-      background: #dcfce7 !important;
-      font-weight: 600;
-    }
-
-    .total-row {
-      background: #fce7f3 !important;
-      font-weight: 700;
-    }
-
-    /* Architecture Diagram */
-    .arch-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .arch-title {
-      background: var(--primary);
-      color: white;
-      padding: 0.7rem 2rem;
-      border-radius: 8px;
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .arch-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      width: 100%;
-    }
-
-    .arch-box {
-      background: white;
-      border: 2px solid var(--border);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      min-width: 160px;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      transition: transform 0.2s;
-    }
-
-    .arch-box:hover {
-      transform: translateY(-3px);
-    }
-
-    .arch-box h4 {
-      font-size: 0.95rem;
-      margin-bottom: 0.5rem;
-      color: white;
-      padding: 0.35rem 0.6rem;
-      border-radius: 6px;
-    }
-
-    .arch-box ul {
-      list-style: none;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .arch-box ul li {
-      padding: 0.2rem 0;
-    }
-
-    .store   { background: #166534; }
-    .feed    { background: #c2410c; }
-    .induction { background: #b91c1c; }
-    .identify { background: #1d4ed8; }
-    .separate { background: #7e22ce; }
-
-    /* Subsystem & Interaction */
-    .check {
-      color: var(--green);
-      font-weight: bold;
-    }
-
-    .cross {
-      color: var(--red);
-      font-weight: bold;
-    }
-
-    .note {
-      margin-top: 1rem;
-      padding: 0.8rem 1rem;
-      background: #f0f9ff;
-      border-left: 4px solid #0ea5e9;
-      border-radius: 0 6px 6px 0;
-      font-size: 0.95rem;
-      color: #0369a1;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 2.5rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 700px) {
-      section { padding: 1.2rem; }
-      th, td { padding: 0.5rem; font-size: 0.85rem; }
-      .arch-box { min-width: 140px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pugh Chart - Grain Sorter Design Selection</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2933;
+    --muted: #667085;
+    --border: #d9dee5;
+    --head: #1f3a5f;
+    --plus: #d9f2e0;
+    --plus-text: #14612c;
+    --minus: #fbdcdc;
+    --minus-text: #9b1c1c;
+    --same: #eef0f3;
+    --datum: #fff4cc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+  }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 720px; }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 9px 10px;
+    text-align: center;
+    font-size: 0.93rem;
+  }
+  th { background: var(--head); color: #fff; font-weight: 600; }
+  td.left, th.left { text-align: left; }
+  td.datum, th.datum { background: var(--datum); }
+  th.datum { color: var(--text); }
+  .p { background: var(--plus); color: var(--plus-text); font-weight: 700; }
+  .m { background: var(--minus); color: var(--minus-text); font-weight: 700; }
+  .s { background: var(--same); color: var(--muted); font-weight: 700; }
+  tr.total td { font-weight: 700; background: #f0f3f8; }
+  tr.final td { font-weight: 700; background: #e3ebf7; }
+  .legend span {
+    display: inline-block;
+    margin-right: 14px;
+    font-size: 0.9rem;
+  }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .note { color: var(--muted); font-size: 0.88rem; }
+  .win {
+    border-left: 5px solid #2e7d32;
+    background: #eef8f0;
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Grain Sorter</h1>
-      <p>Concept Design Documentation – Pugh Chart • Architecture • Subsystems • Interactions</p>
-    </header>
+<main>
 
-    <!-- ===================== PUGH CHART ===================== -->
-    <section>
-      <h2>Task 2 : Pugh Chart</h2>
-      <p style="margin-bottom: 1rem; color: var(--muted);">
-        Comparison of 4 alternative designs. <strong>Design 1</strong> is taken as the Datum.
-      </p>
+  <h1>Pugh Chart: Grain Sorter Design Selection</h1>
+  <p class="sub">Design 2 (Size-Based Sieve Sorter) is used as the datum. Other designs are scored against it.</p>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Design Objectives</th>
-            <th>Weights</th>
-            <th>Design 1</th>
-            <th>Design 2</th>
-            <th>Design 3</th>
-            <th>Design 4</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Safety</td>
-            <td>9</td>
-            <td class="datum">Datum</td>
-            <td class="negative">0 (−)</td>
-            <td class="positive">(+)</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <td>Ease of use</td>
-            <td>7</td>
-            <td class="datum">Datum</td>
-            <td class="positive">(+)</td>
-            <td class="negative">(−)</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <td>Portability</td>
-            <td>5</td>
-            <td class="datum">Datum</td>
-            <td class="negative">0 (−)</td>
-            <td class="positive">0 (+)</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <td>Use of standard parts</td>
-            <td>6</td>
-            <td class="datum">Datum</td>
-            <td>0</td>
-            <td class="positive">0 (+)</td>
-            <td class="positive">(+)</td>
-          </tr>
-          <tr>
-            <td>Cost</td>
-            <td>6</td>
-            <td class="datum">Datum</td>
-            <td class="negative">0 (−)</td>
-            <td class="positive">(+)</td>
-            <td>0</td>
-          </tr>
-          <tr class="score-row">
-            <td><strong>Score (+)</strong></td>
-            <td></td>
-            <td>0</td>
-            <td>7</td>
-            <td>27</td>
-            <td>26</td>
-          </tr>
-          <tr class="score-row">
-            <td><strong>Score (−)</strong></td>
-            <td></td>
-            <td>0</td>
-            <td>0</td>
-            <td class="negative">(−27)</td>
-            <td>0</td>
-          </tr>
-          <tr class="total-row">
-            <td><strong>Total</strong></td>
-            <td></td>
-            <td>0</td>
-            <td class="positive">+7</td>
-            <td>0</td>
-            <td class="positive">+26</td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="card legend">
+    <span><b class="p" style="padding:2px 8px;border-radius:4px;">+</b> better than datum</span>
+    <span><b class="s" style="padding:2px 8px;border-radius:4px;">S</b> same as datum</span>
+    <span><b class="m" style="padding:2px 8px;border-radius:4px;">&minus;</b> worse than datum</span>
+  </div>
 
-      <div class="note">
-        <strong>Result:</strong> Design 4 has the highest net score (<strong>+26</strong>) and is the preferred concept.
-      </div>
-    </section>
+  <div class="card scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="left">Criterion</th>
+          <th>Weight</th>
+          <th class="datum">Design 2<br>Size sieve (datum)</th>
+          <th>Design 1<br>Weight (load cell)</th>
+          <th>Design 3<br>Magnetic separator</th>
+          <th>Design 4<br>Colour (camera + air jet)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="left">Sorting accuracy</td><td>5</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="p">+</td><td class="p">+</td>
+        </tr>
+        <tr>
+          <td class="left">Range of grades / defects handled</td><td>5</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="m">&minus;</td><td class="s">S</td>
+        </tr>
+        <tr>
+          <td class="left">Throughput</td><td>4</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="s">S</td><td class="s">S</td>
+        </tr>
+        <tr>
+          <td class="left">Cost</td><td>4</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="p">+</td><td class="m">&minus;</td>
+        </tr>
+        <tr>
+          <td class="left">Simplicity of design and control</td><td>3</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="s">S</td><td class="m">&minus;</td>
+        </tr>
+        <tr>
+          <td class="left">Maintenance and reliability</td><td>3</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="p">+</td><td class="m">&minus;</td>
+        </tr>
+        <tr>
+          <td class="left">Fabrication ease and part availability</td><td>3</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="p">+</td><td class="m">&minus;</td>
+        </tr>
+        <tr>
+          <td class="left">Power consumption</td><td>2</td>
+          <td class="datum">0</td><td class="m">&minus;</td><td class="s">S</td><td class="m">&minus;</td>
+        </tr>
+        <tr class="total">
+          <td class="left">Total +</td><td></td><td class="datum">&ndash;</td><td>0</td><td>4</td><td>1</td>
+        </tr>
+        <tr class="total">
+          <td class="left">Total &minus;</td><td></td><td class="datum">&ndash;</td><td>8</td><td>1</td><td>5</td>
+        </tr>
+        <tr class="final">
+          <td class="left">Net score</td><td></td><td class="datum">0</td><td>&minus;8</td><td>+3</td><td>&minus;4</td>
+        </tr>
+        <tr class="final">
+          <td class="left">Weighted score</td><td></td><td class="datum">0</td><td>&minus;29</td><td>+10</td><td>&minus;10</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">Weights (1 to 5) are assumed. Change them to match your project brief if needed.</p>
+  </div>
 
+  <h2>Reasoning</h2>
+  <div class="card">
+    <ul>
+      <li><b>Design 1 (load cell):</b> Weighing single grains on a moving belt is difficult. Vibration and belt load disturb the reading, and it needs calibration, a servo, a controller and a drive motor. It sorts into only 2 grades.</li>
+      <li><b>Design 3 (magnetic):</b> Cheap, simple and almost no moving parts besides the belt. However, it only removes ferrous metal and does not grade or sort the grain itself.</li>
+      <li><b>Design 4 (colour):</b> Very good at catching defective grains, but needs a camera, lighting, a controller and a compressor for the air jet. It is costly, and dust on the lens is a maintenance problem.</li>
+      <li><b>Design 2 (datum):</b> No controller needed, simple build, and splits grain into 3 size grades in one pass. Weaknesses are sieve clogging and wear, and it cannot detect colour defects or metal.</li>
+    </ul>
+  </div>
+
+  <h2>Conclusion</h2>
+  <div class="card win">
+    <p style="margin:0;">
+      <b>Design 2 (Size-Based Sieve Sorter) is selected.</b>
+      It clearly outperforms Design 1 and Design 4 overall. Design 3 scores higher only because it is cheap and simple, but it addresses a different problem (ferrous impurities). It is better treated as an optional add-on stage before the sieve than as a competing design.
+    </p>
+  </div>
+
+</main>
+</body>
+</html>
+    
     <!-- ===================== PRODUCT ARCHITECTURE ===================== -->
     <section>
       <h2>Product Architecture – Grain Sorter</h2>
@@ -508,5 +339,12 @@
             <td>Spatial</td>
             <td class="cross">✗</td>
             <td class="cross">✗</td>
+
             <td>no interaction</td>
           </tr>
+
+
+
+FINAL DESIGN
+<img width="1200" height="1600" alt="final design" src="https://github.com/user-attachments/assets/728b826a-2c82-47c9-8b2e-f7bdaad79e41" />
+
