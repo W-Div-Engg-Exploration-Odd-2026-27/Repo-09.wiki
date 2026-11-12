@@ -34,6 +34,7 @@
 
         header p {
             font-size: 18px;
+
     …
 [2:18 pm, 08/10/2026] Srujan: <!DOCTYPE html>
 <html lang="en">
@@ -316,6 +317,185 @@ tr:nth-child(even){
       <!-- Column 1: Store Grain -->
       <div class="branch">
         <div class="arrow-down" style="height
+4.2 function tree
+<svg id="grain-sorter-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" class="w-full max-w-[1200px] h-auto drop-shadow-md select-none">
+          <defs>
+            <!-- Arrowhead Marker Definition -->
+            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000"></path>
+            </marker>
+
+            <!-- Subtle Gradient Shadow / Filter -->
+            <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.25"></feDropShadow>
+            </filter>
+          </defs>
+
+          <!-- ========================================== -->
+          <!-- CONNECTOR LINES & ARROWS (Draw First)      -->
+          <!-- ========================================== -->
+
+          <!-- 1. Root Stem Down from "Grain Sorter" -->
+          <line x1="600" y1="90" x2="600" y2="125" class="connector-line"></line>
+
+          <!-- 2. Horizontal Main Distribution Bus Across 5 Columns -->
+          <line x1="130" y1="125" x2="1070" y2="125" class="connector-line"></line>
+
+          <!-- 3. Vertical Arrows Down to Level 1 Column Header Boxes -->
+          <!-- Col 1 Arrow -->
+          <line x1="130" y1="125" x2="130" y2="158" class="connector-line" marker-end="url(#arrow)"></line>
+          <!-- Col 2 Arrow -->
+          <line x1="365" y1="125" x2="365" y2="158" class="connector-line" marker-end="url(#arrow)"></line>
+          <!-- Col 3 Arrow -->
+          <line x1="600" y1="125" x2="600" y2="158" class="connector-line" marker-end="url(#arrow)"></line>
+          <!-- Col 4 Arrow -->
+          <line x1="835" y1="125" x2="835" y2="158" class="connector-line" marker-end="url(#arrow)"></line>
+          <!-- Col 5 Arrow -->
+          <line x1="1070" y1="125" x2="1070" y2="158" class="connector-line" marker-end="url(#arrow)"></line>
+
+          <!-- 4. COLUMN 1 VERTICAL CONNECTORS (Store Grain -> Hopper -> Storage Bin) -->
+          <line x1="130" y1="225" x2="130" y2="268" class="connector-line" marker-end="url(#arrow)"></line>
+          <line x1="130" y1="335" x2="130" y2="378" class="connector-line" marker-end="url(#arrow)"></line>
+
+          <!-- 5. COLUMN 2 VERTICAL CONNECTORS (Feed Grain -> Conveyor Belt -> Feeder/Metering) -->
+          <line x1="365" y1="225" x2="365" y2="268" class="connector-line" marker-end="url(#arrow)"></line>
+          <line x1="365" y1="335" x2="365" y2="378" class="connector-line" marker-end="url(#arrow)"></line>
+
+          <!-- 6. COLUMN 3 BRANCH CONNECTORS (Induction -> Vibrating Screen & Air Blower) -->
+          <line x1="600" y1="235" x2="600" y2="260" class="connector-line"></line>
+          <line x1="535" y1="260" x2="665" y2="260" class="connector-line"></line>
+          <line x1="535" y1="260" x2="535" y2="288" class="connector-line" marker-end="url(#arrow)"></line>
+          <line x1="665" y1="260" x2="665" y2="288" class="connector-line" marker-end="url(#arrow)"></line>
+
+          <!-- 7. COLUMN 4 VERTICAL CONNECTORS (Identify Grain -> Colour Sensor -> Camera) -->
+          <line x1="835" y1="225" x2="835" y2="268" class="connector-line" marker-end="url(#arrow)"></line>
+          <line x1="835" y1="335" x2="835" y2="378" class="connector-line" marker-end="url(#arrow)"></line>
+
+          <!-- 8. COLUMN 5 BRANCH CONNECTORS (Separate Grain -> Good Grain & Impurities Outlet) -->
+          <line x1="1070" y1="225" x2="1070" y2="260" class="connector-line"></line>
+          <line x1="1005" y1="260" x2="1135" y2="260" class="connector-line"></line>
+          <line x1="1005" y1="260" x2="1005" y2="288" class="connector-line" marker-end="url(#arrow)"></line>
+          <line x1="1135" y1="260" x2="1135" y2="288" class="connector-line" marker-end="url(#arrow)"></line>
+
+
+          <!-- ========================================== -->
+          <!-- DIAGRAM NODE BOXES & TEXT                  -->
+          <!-- ========================================== -->
+
+          <!-- TOP ROOT NODE: GRAIN SORTER -->
+          <g class="diagram-node" onclick="showNodeDetails('root')" filter="url(#shadow)">
+            <rect x="390" y="30" width="420" height="60" rx="3" ry="3" fill="#0f172a" stroke="#000000" stroke-width="2.5"></rect>
+            <text x="600" y="70" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">Grain Sorter</text>
+          </g>
+
+
+          <!-- ================= COLUMN 1: STORE GRAIN ================= -->
+          <!-- L1 Header: Store Grain -->
+          <g class="diagram-node" onclick="showNodeDetails('store_grain')" filter="url(#shadow)">
+            <rect x="35" y="160" width="190" height="65" rx="2" ry="2" fill="#1b6b1e" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="130" y="202" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle">Store Grain</text>
+          </g>
+
+          <!-- L2 Box: Hopper -->
+          <g class="diagram-node" onclick="showNodeDetails('hopper')" filter="url(#shadow)">
+            <rect x="35" y="270" width="190" height="65" rx="2" ry="2" fill="#72a863" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="130" y="311" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#000000" text-anchor="middle">Hopper</text>
+          </g>
+
+          <!-- L3 Box: Storage Bin -->
+          <g class="diagram-node" onclick="showNodeDetails('storage_bin')" filter="url(#shadow)">
+            <rect x="35" y="380" width="190" height="65" rx="2" ry="2" fill="#72a863" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="130" y="421" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#000000" text-anchor="middle">Storage Bin</text>
+          </g>
+
+
+          <!-- ================= COLUMN 2: FEED GRAIN ================= -->
+          <!-- L1 Header: Feed Grain -->
+          <g class="diagram-node" onclick="showNodeDetails('feed_grain')" filter="url(#shadow)">
+            <rect x="270" y="160" width="190" height="65" rx="2" ry="2" fill="#e6a117" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="365" y="202" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle">Feed Grain</text>
+          </g>
+
+          <!-- L2 Box: Conveyor Belt -->
+          <g class="diagram-node" onclick="showNodeDetails('conveyor_belt')" filter="url(#shadow)">
+            <rect x="270" y="270" width="190" height="65" rx="2" ry="2" fill="#ebd147" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="365" y="311" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#000000" text-anchor="middle">Conveyor Belt</text>
+          </g>
+
+          <!-- L3 Box: Feeder / Metering Device -->
+          <g class="diagram-node" onclick="showNodeDetails('feeder_device')" filter="url(#shadow)">
+            <rect x="270" y="380" width="190" height="75" rx="2" ry="2" fill="#ebd147" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="365" y="411" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#000000" text-anchor="middle">Feeder / Metering</text>
+            <text x="365" y="435" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#000000" text-anchor="middle">Device</text>
+          </g>
+
+
+          <!-- ================= COLUMN 3: INDUCTION ================= -->
+          <!-- L1 Header: Induction (Sorting Mechanism) -->
+          <g class="diagram-node" onclick="showNodeDetails('induction')" filter="url(#shadow)">
+            <rect x="505" y="160" width="190" height="75" rx="2" ry="2" fill="#d62b0b" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="600" y="193" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle">Induction</text>
+            <text x="600" y="218" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#000000" text-anchor="middle">(Sorting Mechanism)</text>
+          </g>
+
+          <!-- L2 Left Sub-box: Vibrating Screen -->
+          <g class="diagram-node" onclick="showNodeDetails('vibrating_screen')" filter="url(#shadow)">
+            <rect x="470" y="290" width="130" height="75" rx="2" ry="2" fill="#f26513" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="535" y="323" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Vibrating</text>
+            <text x="535" y="347" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Screen</text>
+          </g>
+
+          <!-- L2 Right Sub-box: Air Blower (Separating) -->
+          <g class="diagram-node" onclick="showNodeDetails('air_blower')" filter="url(#shadow)">
+            <rect x="610" y="290" width="130" height="75" rx="2" ry="2" fill="#f26513" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="675" y="323" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Air Blower</text>
+            <text x="675" y="347" font-family="Georgia, serif" font-size="15" font-weight="bold" fill="#000000" text-anchor="middle">(Separating)</text>
+          </g>
+
+
+          <!-- ================= COLUMN 4: IDENTIFY GRAIN ================= -->
+          <!-- L1 Header: Identify Grain -->
+          <g class="diagram-node" onclick="showNodeDetails('identify_grain')" filter="url(#shadow)">
+            <rect x="740" y="160" width="190" height="65" rx="2" ry="2" fill="#3478c6" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="835" y="202" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle">Identify Grain</text>
+          </g>
+
+          <!-- L2 Box: Colour Sensor -->
+          <g class="diagram-node" onclick="showNodeDetails('colour_sensor')" filter="url(#shadow)">
+            <rect x="740" y="270" width="190" height="65" rx="2" ry="2" fill="#8faee0" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="835" y="311" font-family="Georgia, serif" font-size="20" font-weight="bold" fill="#000000" text-anchor="middle">Colour Sensor</text>
+          </g>
+
+          <!-- L3 Box: Camera / Image Processing -->
+          <g class="diagram-node" onclick="showNodeDetails('camera_processing')" filter="url(#shadow)">
+            <rect x="740" y="380" width="190" height="75" rx="2" ry="2" fill="#8faee0" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="835" y="411" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#000000" text-anchor="middle">Camera / Image</text>
+            <text x="835" y="435" font-family="Georgia, serif" font-size="19" font-weight="bold" fill="#000000" text-anchor="middle">Processing</text>
+          </g>
+
+
+          <!-- ================= COLUMN 5: SEPARATE GRAIN ================= -->
+          <!-- L1 Header: Separate Grain -->
+          <g class="diagram-node" onclick="showNodeDetails('separate_grain')" filter="url(#shadow)">
+            <rect x="975" y="160" width="190" height="65" rx="2" ry="2" fill="#5b378a" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="1070" y="202" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle">Separate Grain</text>
+          </g>
+
+          <!-- L2 Left Sub-box: Good Grain Outlet -->
+          <g class="diagram-node" onclick="showNodeDetails('good_grain_outlet')" filter="url(#shadow)">
+            <rect x="940" y="290" width="130" height="75" rx="2" ry="2" fill="#8c7ab8" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="1005" y="323" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Good Grain</text>
+            <text x="1005" y="347" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Outlet</text>
+          </g>
+
+          <!-- L2 Right Sub-box: Impurities Outlet -->
+          <g class="diagram-node" onclick="showNodeDetails('impurities_outlet')" filter="url(#shadow)">
+            <rect x="1080" y="290" width="130" height="75" rx="2" ry="2" fill="#8c7ab8" stroke="#000000" stroke-width="2.2"></rect>
+            <text x="1145" y="323" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Impurities</text>
+            <text x="1145" y="347" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#000000" text-anchor="middle">Outlet</text>
+          </g>
+
+        </svg>
 <!-- HEADER -->
 
 <header>
