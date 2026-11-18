@@ -664,7 +664,9 @@ tr:nth-child(even){
 
 </section>
 FUNCTION TREE
-<img width="1280" height="614" alt="image" src="https://github.com/user-attachments/assets/651d9c71-fb38-4768-bac2-2e86c0e65e78" />
+<img width="1600" height="800" alt="image" src="https://github.com/user-attachments/assets/04c3aa49-9339-452a-bec5-8c8453ae293f" />
+
+
 
 MORPHOLOCICAL CHART
 
